@@ -94,7 +94,7 @@ class Fuzz:
         environment = dict(os.environ, RUSTFLAGS=" ".join(flags))
         target_directory = Fuzz.ROOT / "target" / "libfuzzer"
         command = ["cargo", "+nightly", "test", "--no-run", "--release", "--test", "fuzz", "--features", features,
-                   "--target-dir", str(target_directory), "--message-format=json"]
+                   "--target-dir", str(target_directory), "--message-format=json-render-diagnostics"]
         if options["sanitizer"]:
             host = subprocess.run(["rustc", "+nightly", "-vV"], capture_output=True, text=True, check=True).stdout
             triple = next(line.split(": ")[1] for line in host.splitlines() if line.startswith("host: "))
